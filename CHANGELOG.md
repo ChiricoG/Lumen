@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2.0
 
 - **Independent fork**: this Lumen is its own app (`io.github.chiricog.lumen`) and installs next to the original. Updates and
   Report a problem now use this fork's repository. To bring your settings over, back them up in the original and restore
