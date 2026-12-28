@@ -6,11 +6,12 @@ import dev.odinportal.lumen.core.metadata.CredentialState
 import dev.odinportal.lumen.core.retro.RaAccountState
 import dev.odinportal.lumen.core.settings.UiSettings
 import dev.odinportal.lumen.core.steam.SteamAccountState
+import dev.odinportal.lumen.home.update.GitHubReleaseSource
 import dev.odinportal.lumen.privileged.PrivilegedState
 
 /** Where Settings > Report a problem sends people, shown and opened without the scheme's noise. */
-const val ISSUES_URL = "https://github.com/mattxslv/Lumen/issues"
-const val ISSUES_LABEL = "github.com/mattxslv/Lumen/issues"
+const val ISSUES_LABEL = "github.com/${GitHubReleaseSource.PUBLIC_REPO}/issues"
+const val ISSUES_URL = "https://$ISSUES_LABEL"
 
 /** The build and the device, as Android reports them (no serials, no user names). */
 data class ReportEnvironment(

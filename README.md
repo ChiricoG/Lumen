@@ -3,7 +3,7 @@
 <h1 align="center">Lumen</h1>
 
 <p align="center">
-  <a href="https://github.com/mattxslv/Lumen/releases/latest"><img src="https://img.shields.io/github/v/release/mattxslv/Lumen?style=for-the-badge&amp;label=Get%20Lumen&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Get the latest Lumen release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9CCBFF?style=for-the-badge&amp;labelColor=202938" height="28" alt="Code license: MIT"></a> <a href="https://github.com/mattxslv/Lumen/releases"><img src="https://img.shields.io/github/downloads/mattxslv/Lumen/total?style=for-the-badge&amp;label=Total%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Total file downloads across currently available releases; excludes removed files"></a> <a href="https://github.com/mattxslv/Lumen/releases/latest"><img src="https://img.shields.io/github/downloads/mattxslv/Lumen/latest/total?style=for-the-badge&amp;label=Latest%20release%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="File downloads from the latest version only"></a>
+  <a href="https://github.com/ChiricoG/Lumen/releases/latest"><img src="https://img.shields.io/github/v/release/ChiricoG/Lumen?style=for-the-badge&amp;label=Get%20Lumen&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Get the latest Lumen release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9CCBFF?style=for-the-badge&amp;labelColor=202938" height="28" alt="Code license: MIT"></a> <a href="https://github.com/ChiricoG/Lumen/releases"><img src="https://img.shields.io/github/downloads/ChiricoG/Lumen/total?style=for-the-badge&amp;label=Total%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="Total file downloads across currently available releases; excludes removed files"></a> <a href="https://github.com/ChiricoG/Lumen/releases/latest"><img src="https://img.shields.io/github/downloads/ChiricoG/Lumen/latest/total?style=for-the-badge&amp;label=Latest%20release%20downloads&amp;labelColor=202938&amp;color=9CCBFF" height="28" alt="File downloads from the latest version only"></a>
 </p>
 
 <p align="center">
@@ -23,6 +23,9 @@
 <p align="center">
   <img src="docs/readme/layouts.gif" alt="Lumen's four home layouts: Spotlight, Library, Shelf and Art Book" width="100%">
 </p>
+
+This is an independent fork of [Lumen by Matthew Silva](https://github.com/mattxslv/Lumen). It installs next to the
+original as its own app (`io.github.chiricog.lumen`) and updates from this repository.
 
 ## Install
 
@@ -120,20 +123,20 @@ Release builds: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Development
 
-Lumen started as a personal project: the Selene experience I wanted on my handheld. I shared it in case others would enjoy
-it too.
+Lumen started as a personal project by [Matthew Silva](https://github.com/mattxslv): the Selene experience on a handheld.
+This fork carries on from version 2.1.1.
 
-I'll keep fixing bugs and improving stability as time allows. Suggestions are welcome, but new features aren't
+Bugs are fixed as time allows. Suggestions are welcome, but new features aren't
 promised, and there is no fixed release schedule.
 
 ## Credits
 
-Lumen's look recreates [Selene](https://github.com/mattxslv/Selene) (MIT), by the same author. Sounds: Selene's menu
+Lumen's look recreates [Selene](https://github.com/mattxslv/Selene) (MIT), by the original Lumen's author. Sounds: Selene's menu
 sounds from SQUARE ENIX games, (c) SQUARE ENIX. Music: Selene's soundtrack. Avatars: Xbox gamer pictures, property of
 Microsoft and the respective game publishers. Wallpapers: Selene's, from the theme collection of
 [Omarchy](https://github.com/basecamp/omarchy) and its contributors, each the property of its artist. Font:
 [Noto Sans](https://notofonts.github.io) (SIL OFL 1.1). Game info from [IGDB](https://www.igdb.com) (via Playnite's
-service) and [RAWG](https://rawg.io) through Lumen's own relay, artwork from Steam and
+service) and [RAWG](https://rawg.io) through the original Lumen's relay, artwork from Steam and
 [SteamGridDB](https://www.steamgriddb.com), deals from [CheapShark](https://www.cheapshark.com), GameNative
 compatibility from GameNative's public [compatibility list](https://github.com/GameNative/gamenative-compat). The AYN
 PServer connection is adapted from [ClusterTune](https://github.com/AurelioB/ClusterTune) by Aurelio Bernal (MIT, see

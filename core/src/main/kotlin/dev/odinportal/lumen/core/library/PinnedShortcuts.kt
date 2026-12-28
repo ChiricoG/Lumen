@@ -6,6 +6,7 @@ import android.content.pm.ShortcutInfo
 import android.net.Uri
 import android.os.Process
 import dev.odinportal.lumen.core.metadata.ArtProcessor
+import dev.odinportal.lumen.privileged.LumenPackages
 import java.io.File
 import java.security.MessageDigest
 
@@ -35,7 +36,7 @@ object PinnedShortcuts {
     /** Whether a shortcut of [packageName] is a game here: not Moonlight's (its own source) and not Lumen's own. */
     fun accepts(packageName: String, ownPackage: String): Boolean =
         packageName.isNotBlank() && !Integrations.isMoonlightClient(packageName) &&
-            packageName != ownPackage && !packageName.startsWith(Integrations.LUMEN_PACKAGE_PREFIX)
+            packageName != ownPackage && !LumenPackages.isLumen(packageName)
 
     /** Every shortcut pinned to Lumen as a game; none while Lumen isn't the home app (Android shows them only to it). */
     fun discover(context: Context): List<DiscoveredGame> {

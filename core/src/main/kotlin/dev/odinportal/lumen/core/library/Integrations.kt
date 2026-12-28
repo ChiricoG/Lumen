@@ -49,8 +49,6 @@ object Integrations {
     const val PULSE_PACKAGE = "com.kei.pulse"
     const val CLUSTERTUNE_PACKAGE = "com.aure.clustertune"
 
-    const val LUMEN_PACKAGE_PREFIX = "dev.odinportal.lumen"
-
     /**
      * Apps that say they are games but are launchers or frontends for other games (they don't register as a home screen,
      * so the home-app check misses them): Peanuts Native.

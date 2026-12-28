@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
+import dev.odinportal.lumen.privileged.LumenPackages
 
 /**
  * Installed Android games, found through MAIN/LAUNCHER activities (package visibility comes from the
@@ -41,7 +42,7 @@ class AndroidNativeSource(private val context: Context) : LibrarySource {
 
     private fun isExcluded(packageName: String, homeApps: Set<String>): Boolean =
         packageName == context.packageName ||
-            packageName.startsWith(Integrations.LUMEN_PACKAGE_PREFIX) ||
+            LumenPackages.isLumen(packageName) ||
             packageName in homeApps ||
             packageName in Integrations.NOT_GAMES ||
             packageName in Emulation.emulatorPackages ||

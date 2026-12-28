@@ -1,7 +1,7 @@
 # Privacy
 
 Lumen has no account of its own, no analytics, no ads and no telemetry. Nothing about you or your device is sent to
-Lumen's author. Your library, play history, profiles, captures and settings stay on your device.
+this fork's author. Your library, play history, profiles, captures and settings stay on your device.
 
 Lumen goes online only to fetch things for the screens you open. Each request goes straight from your device to the
 service named below, which sees your IP address as with any website.
@@ -14,8 +14,8 @@ downloads altogether, in Settings > Art and Downloads.
 | What | Sent to | What they receive |
 |---|---|---|
 | Game artwork, details, screenshots and trailers | Steam's public store pages and CDN (`store.steampowered.com`, `api.steamcmd.net`), SteamGridDB | A game's name or Steam app ID |
-| Details, backgrounds and screenshots for games that aren't on Steam | Lumen's game-info relay (a Cloudflare Worker, `lumen-game-info.mattxslv.workers.dev`), which asks Playnite's IGDB service (`api2.playnite.link`) and, if needed, [RAWG](https://rawg.io); pictures from IGDB (`images.igdb.com`) or RAWG's CDN (`media.rawg.io`) | Lumen's relay receives a game's name, or the IGDB / RAWG id it gave for it, and passes only that on (never your IP address or anything about you). The relay stores nothing about you; it only caches the answers |
-| More artwork for games Steam doesn't cover | Lumen's artwork server (a Cloudflare Worker that forwards to SteamGridDB, `lumen-art.mattxslv.workers.dev`), or SteamGridDB directly with your own key | A game's name or SteamGridDB / Steam ID. The server stores nothing about you; it only caches SteamGridDB's answers |
+| Details, backgrounds and screenshots for games that aren't on Steam | The original Lumen's game-info relay (a Cloudflare Worker run by its author, `lumen-game-info.mattxslv.workers.dev`), which asks Playnite's IGDB service (`api2.playnite.link`) and, if needed, [RAWG](https://rawg.io); pictures from IGDB (`images.igdb.com`) or RAWG's CDN (`media.rawg.io`) | The relay receives a game's name, or the IGDB / RAWG id it gave for it, and passes only that on (never your IP address or anything about you). The relay stores nothing about you; it only caches the answers |
+| More artwork for games Steam doesn't cover | The original Lumen's artwork server (a Cloudflare Worker run by its author that forwards to SteamGridDB, `lumen-art.mattxslv.workers.dev`), or SteamGridDB directly with your own key | A game's name or SteamGridDB / Steam ID. The server stores nothing about you; it only caches SteamGridDB's answers |
 | Trailers | Steam's CDN, YouTube (`youtube-nocookie.com`) | The video being played |
 | Store (free games, sales, top sellers) | Steam, Epic Games, GOG, Microsoft Store, CheapShark | Nothing about you; the lists are the same for everyone (plus your chosen currency's country) |
 | News | PC Gamer, Rock Paper Shotgun, PCGamesN and any feed you add | Nothing about you |

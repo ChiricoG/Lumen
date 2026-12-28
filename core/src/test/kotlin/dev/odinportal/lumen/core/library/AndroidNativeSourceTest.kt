@@ -32,7 +32,8 @@ class AndroidNativeSourceTest {
             resolve("app.gamenative", "GameNative", category = ApplicationInfo.CATEGORY_GAME),
             resolve("com.limelight", "Moonlight", category = ApplicationInfo.CATEGORY_GAME),
             resolve("com.droiddeck.launcher", "DroidDeck", category = ApplicationInfo.CATEGORY_GAME),
-            resolve("dev.odinportal.lumen", "Lumen companion", category = ApplicationInfo.CATEGORY_GAME),
+            resolve("io.github.chiricog.lumen.dev", "Lumen dev", category = ApplicationInfo.CATEGORY_GAME),
+            resolve("dev.odinportal.lumen.home", "The original Lumen", category = ApplicationInfo.CATEGORY_GAME),
             resolve("com.example.gamehome", "Game Home", category = ApplicationInfo.CATEGORY_GAME),
             resolve("dev.nxnative.android.peanuts", "Peanuts Native", category = ApplicationInfo.CATEGORY_GAME),
         ).forEach { pm.addResolveInfoForIntent(launcherIntent, it) }

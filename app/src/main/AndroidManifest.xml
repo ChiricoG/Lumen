@@ -125,7 +125,7 @@
             android:exported="false"
             android:launchMode="singleInstance"
             android:resizeableActivity="true"
-            android:taskAffinity="dev.odinportal.lumen.secondscreen"
+            android:taskAffinity="${applicationId}.secondscreen"
             android:theme="@style/Theme.Lumen.SecondScreen" />
 
         <activity
@@ -145,6 +145,6 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="userLandscape"
-            android:taskAffinity="dev.odinportal.lumen.recovery" />
+            android:taskAffinity="${applicationId}.recovery" />
     </application>
 </manifest>

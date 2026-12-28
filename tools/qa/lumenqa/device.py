@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 # adb's only connected device.
 _SERIAL_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "serial.txt")
 DEFAULT_SERIAL = open(_SERIAL_FILE, encoding="utf-8").read().strip() if os.path.exists(_SERIAL_FILE) else ""
-LUMEN_PKG = os.environ.get("LUMEN_QA_PKG", "dev.odinportal.lumen.home")
+LUMEN_PKG = os.environ.get("LUMEN_QA_PKG", "io.github.chiricog.lumen")
 LUMEN_ACTIVITY = "dev.odinportal.lumen.home.MainActivity"
 LUMEN_COMPONENT = f"{LUMEN_PKG}/{LUMEN_ACTIVITY}"
 A11Y_SERVICES = (
@@ -170,7 +170,7 @@ class Device:
         return res
 
     def force_stop(self, pkg: str) -> None:
-        if pkg.startswith("dev.odinportal.lumen"):
+        if pkg == LUMEN_PKG or pkg.startswith(("io.github.chiricog.lumen", "dev.odinportal.lumen")):
             raise DeviceError("refusing to force-stop Lumen: Android would remove its accessibility service")
         self.shell(f"am force-stop {pkg}")
 

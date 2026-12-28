@@ -98,7 +98,5 @@ internal object AppFreezePolicy {
 
     /** Lumen's own package, or any of its builds. */
     fun isLumen(name: String, ownPackage: String): Boolean =
-        name == ownPackage || name.startsWith("$LUMEN_PREFIX.") || name == LUMEN_PREFIX
-
-    private const val LUMEN_PREFIX = "dev.odinportal.lumen"
+        name == ownPackage || LumenPackages.isLumen(name)
 }

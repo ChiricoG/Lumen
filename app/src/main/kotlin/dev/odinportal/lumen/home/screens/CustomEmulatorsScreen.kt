@@ -61,7 +61,7 @@ fun CustomEmulatorsScreen(controller: ShellController, entry: BackStackEntry) {
     val apps by produceState<List<InstalledApp>>(emptyList()) {
         value = withContext(Dispatchers.IO) {
             deps.systemActions.installedApps()
-                .filterNot { it.packageName.startsWith(dev.odinportal.lumen.core.library.Integrations.LUMEN_PACKAGE_PREFIX) }
+                .filterNot { dev.odinportal.lumen.privileged.LumenPackages.isLumen(it.packageName) }
                 .sortedBy { it.label.lowercase() }
         }
     }

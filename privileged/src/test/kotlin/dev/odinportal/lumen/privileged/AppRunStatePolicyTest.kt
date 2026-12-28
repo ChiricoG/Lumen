@@ -8,13 +8,13 @@ import org.junit.Test
 
 /** The read-only run-state op (ADR-0019 amendment): its validation, the task and process rules, and its replies. */
 class AppRunStatePolicyTest {
-    private val lumen = "dev.odinportal.lumen"
+    private val lumen = "io.github.chiricog.lumen"
 
     @Test
     fun onlyWellFormedPackageNamesOtherThanLumenAreRead() {
         assertTrue(AppRunStatePolicy.mayRead("com.retroarch", lumen))
         assertTrue(AppRunStatePolicy.mayRead("app.gamenative", lumen))
-        assertTrue(AppRunStatePolicy.mayRead("dev.odinportal.lumenish", lumen))
+        assertTrue(AppRunStatePolicy.mayRead("io.github.chiricog.lumenish", lumen))
         listOf(
             "",
             "retroarch",
@@ -29,7 +29,8 @@ class AppRunStatePolicyTest {
             lumen,
             "$lumen.dev",
         ).forEach { assertFalse(it, AppRunStatePolicy.mayRead(it, lumen)) }
-        assertFalse(AppRunStatePolicy.mayRead("dev.odinportal.lumen", "dev.odinportal.lumen.dev"))
+        assertFalse(AppRunStatePolicy.mayRead(lumen, "$lumen.dev"))
+        assertFalse(AppRunStatePolicy.mayRead("dev.odinportal.lumen.home", lumen))
     }
 
     @Test

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Independent fork**: this Lumen is its own app (`io.github.chiricog.lumen`) and installs next to the original. Updates and
+  Report a problem now use this fork's repository. To bring your settings over, back them up in the original and restore
+  them here.
+
 ## 2.1.1
 
 - **Fixed:** with a GameNative game open, Play on another GameNative game brought the open one back (Hades running,

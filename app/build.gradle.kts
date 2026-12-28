@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.odinportal.lumen.home"
+        applicationId = "io.github.chiricog.lumen"
         minSdk = 33
         targetSdk = 35
         versionCode = 5

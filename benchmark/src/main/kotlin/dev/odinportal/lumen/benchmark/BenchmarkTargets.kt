@@ -5,7 +5,7 @@ import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.test.uiautomator.By
 
 internal object BenchmarkTargets {
-    const val LUMEN_PACKAGE = "dev.odinportal.lumen.home.bench"
+    const val LUMEN_PACKAGE = "io.github.chiricog.lumen.bench"
     const val LUMEN_ACTIVITY = "dev.odinportal.lumen.home.MainActivity"
     const val LAUNCHER3_PACKAGE = "com.android.launcher3"
     const val ITERATIONS = 10

@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppFreezePolicyTest {
-    private val lumen = "dev.odinportal.lumen"
+    private val lumen = "io.github.chiricog.lumen"
 
     @Test
     fun ordinaryPackageNamesAreValid() {
@@ -40,11 +40,13 @@ class AppFreezePolicyTest {
     fun lumenAndCriticalPackagesAreNeverFrozen() {
         assertFalse(AppFreezePolicy.mayFreeze(lumen, lumen))
         assertFalse(AppFreezePolicy.mayFreeze("$lumen.dev", lumen))
-        assertFalse(AppFreezePolicy.mayFreeze("dev.odinportal.lumen", "dev.odinportal.lumen.dev"))
+        assertFalse(AppFreezePolicy.mayFreeze(lumen, "$lumen.dev"))
+        // the original Lumen, installed next to this one
+        assertFalse(AppFreezePolicy.mayFreeze("dev.odinportal.lumen.home", lumen))
         listOf("android", "com.android.systemui", "com.android.launcher3", "moe.shizuku.privileged.api", "com.google.android.gms")
             .forEach { assertFalse(it, AppFreezePolicy.mayFreeze(it, lumen)) }
         assertTrue(AppFreezePolicy.mayFreeze("com.retroarch", lumen))
-        assertTrue(AppFreezePolicy.mayFreeze("dev.odinportal.lumenish", lumen))
+        assertTrue(AppFreezePolicy.mayFreeze("io.github.chiricog.lumenish", lumen))
     }
 
     @Test
