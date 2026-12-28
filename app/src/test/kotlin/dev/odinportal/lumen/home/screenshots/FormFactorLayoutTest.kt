@@ -75,10 +75,12 @@ abstract class FormFactorLayoutTest : ScreenshotTest() {
             "system-status" to listOf("System status"),
             "theme-picker" to listOf("Choose your theme"),
             "pin-pad" to listOf("Cancel", "Delete", "Parental PIN"),
-            // the Quick Settings tab; Brightness is on the Display tab (Steam Deck style panel)
-            "quick-panel" to listOf("Volume", "Do Not Disturb", "Screenshot", "Playing for 1h 12m · Today 2h 5m"),
-            // focus on its last row: the last rows whole above the hints
-            "quick-panel-end" to listOf("Do Not Disturb", "Screenshot", "Sleep"),
+            // the panel's first page, from its top (the rows below scroll into view with the focus)
+            "quick-panel" to listOf("Volume", "Brightness", "Playing for 1h 12m · Today 2h 5m"),
+            // focus on that page's last row
+            "quick-panel-end" to listOf("Screenshot"),
+            "quick-panel-notifications" to listOf("Do Not Disturb"),
+            "quick-panel-power" to listOf("Sleep", "Return to Android", "Restart Lumen"),
         )
     }
 }
