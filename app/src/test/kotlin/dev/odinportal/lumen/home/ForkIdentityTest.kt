@@ -1,7 +1,6 @@
 package dev.odinportal.lumen.home
 
 import android.app.Application
-import android.content.ComponentName
 import android.content.pm.PackageManager
 import androidx.test.core.app.ApplicationProvider
 import dev.odinportal.lumen.home.display.SecondScreenActivity
@@ -33,9 +32,12 @@ class ForkIdentityTest {
 
     @Test
     fun `its tasks are never shared with another Lumen`() {
+        val activities = context.packageManager
+            .getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(PackageManager.GET_ACTIVITIES.toLong()))
+            .activities.orEmpty().associateBy { it.name }
         listOf(SecondScreenActivity::class.java, RecoveryActivity::class.java).forEach { activity ->
-            val info = context.packageManager.getActivityInfo(ComponentName(context, activity), PackageManager.ComponentInfoFlags.of(0))
-            assertTrue("${info.taskAffinity}", info.taskAffinity.orEmpty().startsWith("${context.packageName}."))
+            val affinity = activities.getValue(activity.name).taskAffinity.orEmpty()
+            assertTrue(affinity, affinity.startsWith("${context.packageName}."))
         }
     }
 
