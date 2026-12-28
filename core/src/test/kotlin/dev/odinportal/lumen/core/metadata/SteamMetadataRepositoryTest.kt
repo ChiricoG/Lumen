@@ -818,6 +818,22 @@ class SteamMetadataRepositoryTest {
     }
 
     @Test
+    fun withInstalledGamesOnlyAGameTheLibraryHasNotLoadedYetWaitsForIt() = runBlocking {
+        downloads.value = MediaDownloads(consent = MediaConsent.ALLOWED, installedOnly = true)
+        serveSteamPersona()
+        source.games = listOf(gameNativeSteam().copy(installState = InstallState.NOT_INSTALLED))
+        // the game is in the database, but the library never gets to show it
+        val notLoading = CoroutineScope(SupervisorJob()).apply { cancel() }
+        val (library, repo) = start(libraryScope = notLoading)
+        assertTrue(library.games.value.isEmpty())
+        repo.requestIngest(listOf(P5R))
+
+        kotlinx.coroutines.delay(1_500)
+        assertEquals(emptyList<String>(), http.requested.toList())
+        assertNull(db.metadataDao().get(P5R))
+    }
+
+    @Test
     fun withInstalledGamesOnlyAnInstalledGameStillGetsItsMedia() = runBlocking {
         downloads.value = MediaDownloads(consent = MediaConsent.ALLOWED, installedOnly = true)
         serveSteamPersona()
@@ -1241,8 +1257,9 @@ class SteamMetadataRepositoryTest {
         artServer: String? = null,
         artServerDefault: String? = null,
         gameInfoServer: String? = "https://game-info.lumen.test",
+        libraryScope: CoroutineScope = scope,
     ): Pair<AndroidLibraryRepository, SteamMetadataRepository> {
-        val library = AndroidLibraryRepository(context, db, scope, sources = listOf(source), clock = { 5_000L })
+        val library = AndroidLibraryRepository(context, db, libraryScope, sources = listOf(source), clock = { 5_000L })
         val stored = mutableMapOf<String, Sealed>()
         val credentials = CredentialStore(
             object : SecretCipher {

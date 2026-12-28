@@ -255,8 +255,9 @@ class SteamMetadataRepository(
             val wanted = wanted() ?: return@launch
             val room = roomForEvicted()
             val known = library.games.value.associateBy { it.id }
+            // a game the library hasn't loaded yet may not be installed: with "Installed games only" it waits for the library's own pass
             enqueueFront(
-                gameIds.distinct().filter { it != inFlight && known[it]?.let { g -> wanted.covers(g) } != false && isDueFor(rows[it], now, wanted, room) },
+                gameIds.distinct().filter { it != inFlight && (known[it]?.let { g -> wanted.covers(g) } ?: !wanted.installedOnly) && isDueFor(rows[it], now, wanted, room) },
                 force = false,
             )
         }

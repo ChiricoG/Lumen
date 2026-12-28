@@ -5,6 +5,8 @@
 - **Independent fork**: this Lumen is its own app (`io.github.chiricog.lumen`) and installs next to the original. Updates and
   Report a problem now use this fork's repository. To bring your settings over, back them up in the original and restore
   them here.
+- **Fixed:** with Installed games only on, a game that isn't installed could still get its art and trailers while the library was
+  loading.
 
 ## 2.1.1
 
