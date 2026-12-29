@@ -6,7 +6,7 @@ Every Lumen release is signed with one private key. Android only installs an upd
 signed with the same key, so **losing the key means nobody can update Lumen without uninstalling it (and losing their
 profiles and play history)**.
 
-This fork needs its own key; the original Lumen's belongs to its author. Create it once:
+This fork has its own key; the original Lumen's belongs to its author. It was created once, with:
 
 ```
 mkdir -p ~/.lumen-keys
@@ -23,7 +23,8 @@ keytool -genkeypair -keystore ~/.lumen-keys/lumen-release.jks -storetype PKCS12 
   keyAlias=lumen
   keyPassword=your password
   ```
-- SHA-256 fingerprint: write it here once the key exists (`keytool -list -keystore ~/.lumen-keys/lumen-release.jks`).
+- SHA-256 fingerprint:
+  `21:D4:EE:6F:BD:1F:A4:94:D8:5A:A2:41:95:15:1D:96:C4:2C:56:A3:43:53:06:54:D8:B8:29:03:01:36:F7:7D`.
 - Back up **both files** somewhere off this PC (a password manager's file attachment, or an encrypted USB stick).
 - Never commit them. Never put them in the public repo or a GitHub secret you don't control.
 
